@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yashwanth | IT Student Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body class="antialiased">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Reference ambient background grid, glowing orbs & particle canvas -->
+  <div class="bg-backdrop" aria-hidden="true">
+    <div class="bg-tech-grid"></div>
+    <div class="bg-orb bg-orb-indigo"></div>
+    <div class="bg-orb bg-orb-sky"></div>
+    <div class="bg-orb bg-orb-purple"></div>
+    <canvas id="particle-canvas" class="particle-canvas"></canvas>
+  </div>
+
+  <!-- Sticky glass navigation -->
+  <header class="glass-nav site-header" id="top">
+    <nav class="container nav-inner" aria-label="Primary Navigation">
+      <a href="#home" class="brand-link">
+        <span class="brand-badge" aria-hidden="true">Y</span>
+        <span class="brand-title font-display">Yashwanth</span>
+      </a>
+
+      <ul class="nav-links" id="primary-nav">
+        <li><a href="#home" class="nav-link is-active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#education" class="nav-link">Education</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#certifications" class="nav-link">Certifications</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to light theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          id="menu-toggle"
+          class="icon-btn menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="6" y2="6"></line>
+            <line x1="4" x2="20" y1="12" y2="12"></line>
+            <line x1="4" x2="20" y1="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile navigation drawer -->
+    <div id="mobile-nav" class="mobile-drawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <a href="#home" class="mobile-link">Home</a>
+        <a href="#about" class="mobile-link">About</a>
+        <a href="#skills" class="mobile-link">Skills</a>
+        <a href="#projects" class="mobile-link">Projects</a>
+        <a href="#education" class="mobile-link">Education</a>
+        <a href="#experience" class="mobile-link">Experience</a>
+        <a href="#certifications" class="mobile-link">Certifications</a>
+        <a href="#contact" class="mobile-link">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <!-- 1. Hero Section -->
+    <section id="home" class="container hero-section" aria-labelledby="hero-heading">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <div class="hero-status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>IT Student &middot; Sri Shakthi Institute of Engineering and Technology</span>
+          </div>
+
+          <h1 id="hero-heading" class="hero-title font-display">
+            Hello, I&rsquo;m <span class="gradient-text">Yashwanth.</span>
+          </h1>
+
+          <p class="hero-subtitle font-display">
+            IT Student.<br>
+            Building Software &amp; Problem-Solving Skills.
+          </p>
+
+          <div class="terminal-box font-mono-code" aria-live="polite">
+            <span class="terminal-chevron">&gt;_</span>
+            <span id="typing-role">IT Student</span>
+            <span class="typing-cursor" aria-hidden="true">|</span>
+          </div>
+
+          <p class="hero-bio">
+            IT Student at Sri Shakthi Institute of Engineering and Technology building strong foundations in Java, Python, SQL, and C while exploring practical software projects.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#projects" class="btn-gradient">
+              <span>View My Projects</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="#contact" class="btn-glass">Contact Me</a>
+            <button type="button" id="preview-resume-btn" class="btn-glass btn-glass-indigo">Preview Profile</button>
+          </div>
+
+          <div class="hero-meta-row">
+            <a href="mailto:yashwanth121718@gmail.com" class="chip-link">
+              <span>yashwanth121718@gmail.com</span>
+            </a>
+            <span class="location-note">Sri Shakthi Institute of Engineering and Technology</span>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="avatar-ring-animated">
+            <div class="avatar-inner">
+              <div class="avatar-badge font-display">Y</div>
+              <p class="avatar-ready-title">PROFILE PHOTO READY</p>
+              <p class="avatar-ready-sub">Yashwanth &middot; IT Student</p>
+            </div>
+          </div>
+
+          <div class="hero-floating-pills">
+            <span class="glass-pill glass-pill-accent">Java &middot; Python &middot; SQL &middot; C</span>
+            <span class="glass-pill">Sri Shakthi Institute of Engineering and Technology</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About Section -->
+    <section id="about" class="container section-block reveal-element" aria-labelledby="about-heading">
+      <div class="section-intro">
+        <span class="section-eyebrow">ABOUT ME</span>
+        <h2 id="about-heading" class="section-title font-display">Engineering Practical Software &amp; Intelligent Systems</h2>
+        <p class="section-lead">Combining Information Technology fundamentals with hands-on programming in Java, Python, SQL, and C.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="glass-card glass-card-hover about-readme-card">
+          <div class="readme-top">
+            <span class="readme-pill font-mono-code">README.md</span>
+            <span class="readme-location">IT Student</span>
+          </div>
+
+          <h3 class="about-name font-display">Yashwanth</h3>
+          <p class="about-role-line">IT Student | Sri Shakthi Institute of Engineering and Technology</p>
+
+          <p class="about-copy">
+            I am Yashwanth, a dedicated IT Student at Sri Shakthi Institute of Engineering and Technology interested in programming, databases, and building practical software applications.
+          </p>
+          <p class="about-copy">
+            I continuously improve my technical skills in Java, Python, SQL, and C through hands-on coursework, problem solving, and structured project development.
+          </p>
+
+          <div class="about-meta-grid">
+            <div class="meta-card">
+              <span class="meta-label">Role</span>
+              <span class="meta-value">IT Student</span>
+            </div>
+            <div class="meta-card">
+              <span class="meta-label">Institution</span>
+              <span class="meta-value">Sri Shakthi Institute of Engineering and Technology</span>
+            </div>
+          </div>
+
+          <div class="connect-box">
+            <span class="connect-label">Connect With Me</span>
+            <div class="connect-actions">
+              <a href="mailto:yashwanth121718@gmail.com" class="btn-chip">Email</a>
+              <a href="#projects" class="btn-chip">Projects</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-highlights-grid">
+          <article class="glass-card glass-card-hover highlight-card">
+            <div class="highlight-icon" aria-hidden="true">&#127891;</div>
+            <h3 class="font-display">Education Focus</h3>
+            <p class="highlight-sub">Information Technology</p>
+            <p class="highlight-body">Pursuing undergraduate studies at Sri Shakthi Institute of Engineering and Technology, strengthening core IT and software engineering foundations.</p>
+          </article>
+
+          <article class="glass-card glass-card-hover highlight-card">
+            <div class="highlight-icon" aria-hidden="true">&#128187;</div>
+            <h3 class="font-display">Technical Interests</h3>
+            <p class="highlight-sub">Java, Python, SQL &amp; C</p>
+            <p class="highlight-body">Developing problem-solving fluency across object-oriented programming, Python scripting, C fundamentals, and relational SQL databases.</p>
+          </article>
+
+          <article class="glass-card glass-card-hover highlight-card">
+            <div class="highlight-icon" aria-hidden="true">&#128640;</div>
+            <h3 class="font-display">Career Goals</h3>
+            <p class="highlight-sub">Software Builder</p>
+            <p class="highlight-body">Aiming to contribute to engineering teams through internships and practical software roles where clean logic meets real-world utility.</p>
+          </article>
+
+          <article class="glass-card glass-card-hover highlight-card">
+            <div class="highlight-icon" aria-hidden="true">&#129517;</div>
+            <h3 class="font-display">Personal Journey</h3>
+            <p class="highlight-sub">Learn by Building</p>
+            <p class="highlight-body">Growing continuously through structured programming practice, responsive web exercises, and hands-on project exploration.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Skills Section -->
+    <section id="skills" class="container section-block reveal-element" aria-labelledby="skills-heading">
+      <div class="section-intro">
+        <span class="section-eyebrow">TECHNICAL SKILLS</span>
+        <h2 id="skills-heading" class="section-title font-display">Interactive Skills &amp; Stack Dashboard</h2>
+        <p class="section-lead">Core programming languages and database skills I actively practice — structured for clarity without artificial percentages.</p>
+      </div>
+
+      <div class="skills-tabs" role="tablist" aria-label="Filter technical skills by category">
+        <button type="button" class="tab-pill is-active" role="tab" aria-selected="true" data-skill-filter="all">
+          All <span class="tab-count">4</span>
+        </button>
+        <button type="button" class="tab-pill" role="tab" aria-selected="false" data-skill-filter="programming">
+          Programming Languages <span class="tab-count">3</span>
+        </button>
+        <button type="button" class="tab-pill" role="tab" aria-selected="false" data-skill-filter="database">
+          Database <span class="tab-count">1</span>
+        </button>
+      </div>
+
+      <div class="skills-categories-grid">
+        <div class="glass-card glass-card-hover skill-category-card" data-skill-category="programming">
+          <div class="category-header">
+            <div class="category-title-wrap">
+              <span class="category-icon icon-sky" aria-hidden="true">&lt;/&gt;</span>
+              <div>
+                <h3 class="font-display">Programming Languages</h3>
+                <p class="category-count">3 technologies</p>
+              </div>
+            </div>
+            <span class="sparkle-mark" aria-hidden="true">&#10023;</span>
+          </div>
+
+          <div class="skill-items-grid">
+            <div class="skill-subcard">
+              <div class="skill-subcard-top">
+                <span class="skill-name">Java</span>
+                <span class="skill-glow-dot" aria-hidden="true"></span>
+              </div>
+              <p class="skill-desc">OOP &amp; Problem Solving</p>
+              <div class="skill-bar-track bar-sky"><div class="skill-bar-shimmer"></div></div>
+            </div>
+
+            <div class="skill-subcard">
+              <div class="skill-subcard-top">
+                <span class="skill-name">Python</span>
+                <span class="skill-glow-dot" aria-hidden="true"></span>
+              </div>
+              <p class="skill-desc">Scripting &amp; Logic Building</p>
+              <div class="skill-bar-track bar-sky"><div class="skill-bar-shimmer"></div></div>
+            </div>
+
+            <div class="skill-subcard">
+              <div class="skill-subcard-top">
+                <span class="skill-name">C</span>
+                <span class="skill-glow-dot" aria-hidden="true"></span>
+              </div>
+              <p class="skill-desc">Foundational Programming</p>
+              <div class="skill-bar-track bar-sky"><div class="skill-bar-shimmer"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card glass-card-hover skill-category-card" data-skill-category="database">
+          <div class="category-header">
+            <div class="category-title-wrap">
+              <span class="category-icon icon-amber" aria-hidden="true">&#128451;</span>
+              <div>
+                <h3 class="font-display">Database</h3>
+                <p class="category-count">1 technology</p>
+              </div>
+            </div>
+            <span class="sparkle-mark" aria-hidden="true">&#10023;</span>
+          </div>
+
+          <div class="skill-items-grid">
+            <div class="skill-subcard">
+              <div class="skill-subcard-top">
+                <span class="skill-name">SQL</span>
+                <span class="skill-glow-dot" aria-hidden="true"></span>
+              </div>
+              <p class="skill-desc">Relational Databases &amp; Queries</p>
+              <div class="skill-bar-track bar-amber"><div class="skill-bar-shimmer"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Projects Section (ALL 3 ORIGINAL REFERENCE PROJECTS KEPT UNCHANGED) -->
+    <section id="projects" class="container section-block reveal-element" aria-labelledby="projects-heading">
+      <div class="section-intro">
+        <span class="section-eyebrow">FEATURED PROJECTS</span>
+        <h2 id="projects-heading" class="section-title font-display">Software &amp; AI Project Showcase</h2>
+        <p class="section-lead">Practical applications solving problems across travel planning, agriculture support, and AI-assisted programming education.</p>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1: JOURNEY DNA -->
+        <article class="glass-card glass-card-hover project-card" data-project-id="journey-dna">
+          <div class="project-thumb">
+            <svg viewBox="0 0 480 270" class="thumb-svg" role="img" aria-label="JOURNEY DNA personalized travel map preview">
+              <defs>
+                <linearGradient id="jd-bg" x1="0" y1="0" x2="480" y2="270" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#081229"></stop>
+                  <stop offset="100%" stop-color="#0f294a"></stop>
+                </linearGradient>
+                <linearGradient id="jd-route" x1="60" y1="190" x2="410" y2="75" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38bdf8"></stop>
+                  <stop offset="100%" stop-color="#818cf8"></stop>
+                </linearGradient>
+              </defs>
+              <rect width="480" height="270" fill="url(#jd-bg)"></rect>
+              <g stroke="#38bdf8" stroke-opacity="0.1" stroke-width="1">
+                <path d="M0 54H480M0 108H480M0 162H480M0 216H480"></path>
+                <path d="M80 0V270M160 0V270M240 0V270M320 0V270M400 0V270"></path>
+              </g>
+              <rect x="20" y="18" width="180" height="28" rx="8" fill="#0f172a" fill-opacity="0.85" stroke="#38bdf8" stroke-opacity="0.3"></rect>
+              <circle cx="36" cy="32" r="5" fill="#38bdf8"></circle>
+              <rect x="49" y="28" width="95" height="8" rx="4" fill="#cbd5e1" fill-opacity="0.7"></rect>
+              <path d="M72 195 C 140 120, 210 215, 285 130 C 330 80, 375 110, 412 72" fill="none" stroke="url(#jd-route)" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round"></path>
+              <circle cx="72" cy="195" r="10" fill="#38bdf8" fill-opacity="0.25"></circle>
+              <circle cx="72" cy="195" r="5" fill="#38bdf8"></circle>
+              <circle cx="285" cy="130" r="10" fill="#818cf8" fill-opacity="0.25"></circle>
+              <circle cx="285" cy="130" r="5" fill="#818cf8"></circle>
+              <circle cx="412" cy="72" r="12" fill="#c084fc" fill-opacity="0.25"></circle>
+              <circle cx="412" cy="72" r="6" fill="#c084fc"></circle>
+              <rect x="24" y="148" width="160" height="96" rx="12" fill="#0f172a" fill-opacity="0.9" stroke="#818cf8" stroke-opacity="0.35"></rect>
+              <rect x="38" y="164" width="76" height="8" rx="4" fill="#38bdf8"></rect>
+              <rect x="38" y="182" width="128" height="6" rx="3" fill="#94a3b8" fill-opacity="0.65"></rect>
+              <rect x="38" y="196" width="108" height="6" rx="3" fill="#94a3b8" fill-opacity="0.5"></rect>
+              <rect x="38" y="214" width="64" height="16" rx="6" fill="#6366f1" fill-opacity="0.35"></rect>
+            </svg>
+            <span class="status-badge">In Development</span>
+            <button type="button" class="gallery-btn" data-open-project="journey-dna" aria-label="Inspect JOURNEY DNA details and gallery">
+              Gallery &amp; Details
+            </button>
+          </div>
+
+          <div class="project-body">
+            <p class="project-kicker">Personalized Travel &amp; Trip Planning Web App</p>
+            <h3 class="project-title font-display">JOURNEY DNA</h3>
+            <p class="project-desc">
+              A personalized travel planning web application designed to provide customized travel experiences, tourist destinations, maps and trip planning.
+            </p>
+
+            <div class="project-features">
+              <p class="features-heading">Key Features</p>
+              <ul>
+                <li>Personalized trip planning workflow tailored to traveler preferences</li>
+                <li>Destination discovery and tourist spot highlights</li>
+                <li>Interactive map integration and route planning view</li>
+              </ul>
+            </div>
+
+            <div class="tech-pills">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+              <span>Python</span>
+              <span>Flask</span>
+              <span>SQLite</span>
+            </div>
+
+            <div class="project-actions">
+              <button type="button" class="btn-card-outline" data-pending-action="GitHub Repository" data-project-name="JOURNEY DNA">GitHub Repo</button>
+              <button type="button" class="btn-card-gradient" data-pending-action="Live Demo" data-project-name="JOURNEY DNA">Live Demo</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: AGRONEXGEN -->
+        <article class="glass-card glass-card-hover project-card" data-project-id="agronexgen">
+          <div class="project-thumb">
+            <svg viewBox="0 0 480 270" class="thumb-svg" role="img" aria-label="AGRONEXGEN crop and leaf disease diagnostic preview">
+              <defs>
+                <linearGradient id="ag-bg" x1="0" y1="0" x2="480" y2="270" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#041917"></stop>
+                  <stop offset="100%" stop-color="#0b2938"></stop>
+                </linearGradient>
+                <linearGradient id="ag-leaf" x1="120" y1="50" x2="250" y2="210" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#34d399"></stop>
+                  <stop offset="100%" stop-color="#059669"></stop>
+                </linearGradient>
+              </defs>
+              <rect width="480" height="270" fill="url(#ag-bg)"></rect>
+              <rect x="44" y="34" width="186" height="202" rx="16" fill="#062825" stroke="#34d399" stroke-opacity="0.35" stroke-width="1.5"></rect>
+              <path d="M138 66 C188 86, 198 156, 138 198 C78 156, 88 86, 138 66 Z" fill="url(#ag-leaf)" fill-opacity="0.85"></path>
+              <path d="M138 78 V192 M138 112 L162 96 M138 142 L114 126 M138 164 L164 148" stroke="#ecfdf5" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round"></path>
+              <line x1="56" y1="132" x2="218" y2="132" stroke="#2dd4bf" stroke-width="2" stroke-dasharray="5 4"></line>
+              <rect x="252" y="34" width="188" height="202" rx="16" fill="#0f172a" fill-opacity="0.88" stroke="#34d399" stroke-opacity="0.28"></rect>
+              <rect x="270" y="54" width="90" height="18" rx="6" fill="#10b981" fill-opacity="0.2"></rect>
+              <rect x="280" y="60" width="70" height="6" rx="3" fill="#34d399"></rect>
+              <rect x="270" y="90" width="146" height="8" rx="4" fill="#e2e8f0" fill-opacity="0.8"></rect>
+              <rect x="270" y="108" width="124" height="6" rx="3" fill="#94a3b8" fill-opacity="0.6"></rect>
+              <rect x="270" y="124" width="136" height="6" rx="3" fill="#94a3b8" fill-opacity="0.5"></rect>
+              <rect x="270" y="152" width="152" height="64" rx="10" fill="#064e3b" fill-opacity="0.35" stroke="#10b981" stroke-opacity="0.25"></rect>
+              <rect x="284" y="168" width="84" height="6" rx="3" fill="#6ee7b7"></rect>
+              <rect x="284" y="184" width="120" height="5" rx="2.5" fill="#a7f3d0" fill-opacity="0.6"></rect>
+              <rect x="284" y="198" width="96" height="5" rx="2.5" fill="#a7f3d0" fill-opacity="0.5"></rect>
+            </svg>
+            <span class="status-badge">In Development</span>
+            <button type="button" class="gallery-btn" data-open-project="agronexgen" aria-label="Inspect AGRONEXGEN details and gallery">
+              Gallery &amp; Details
+            </button>
+          </div>
+
+          <div class="project-body">
+            <p class="project-kicker">Crop &amp; Leaf Disease Identification Assistant</p>
+            <h3 class="project-title font-display">AGRONEXGEN</h3>
+            <p class="project-desc">
+              An agriculture-focused application designed to help farmers identify crop and leaf diseases and understand possible treatments and solutions.
+            </p>
+
+            <div class="project-features">
+              <p class="features-heading">Key Features</p>
+              <ul>
+                <li>Leaf and crop disease identification workflow for agricultural support</li>
+                <li>Structured breakdown of disease symptoms and possible causes</li>
+                <li>Actionable treatment suggestions and preventive care steps</li>
+              </ul>
+            </div>
+
+            <div class="tech-pills">
+              <span>Python</span>
+              <span>Flask</span>
+              <span>Artificial Intelligence</span>
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+            </div>
+
+            <div class="project-actions">
+              <button type="button" class="btn-card-outline" data-pending-action="GitHub Repository" data-project-name="AGRONEXGEN">GitHub Repo</button>
+              <button type="button" class="btn-card-gradient" data-pending-action="Live Demo" data-project-name="AGRONEXGEN">Live Demo</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: AI QUESTION PAPER GENERATOR -->
+        <article class="glass-card glass-card-hover project-card" data-project-id="ai-qpg">
+          <div class="project-thumb">
+            <svg viewBox="0 0 480 270" class="thumb-svg" role="img" aria-label="AI Question Paper Generator programming assessment preview">
+              <defs>
+                <linearGradient id="aq-bg" x1="0" y1="0" x2="480" y2="270" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#120d2d"></stop>
+                  <stop offset="100%" stop-color="#0d1b3e"></stop>
+                </linearGradient>
+              </defs>
+              <rect width="480" height="270" fill="url(#aq-bg)"></rect>
+              <rect x="28" y="24" width="424" height="42" rx="12" fill="#0f172a" fill-opacity="0.9" stroke="#a855f7" stroke-opacity="0.4"></rect>
+              <circle cx="50" cy="45" r="7" fill="#a855f7" fill-opacity="0.35"></circle>
+              <circle cx="50" cy="45" r="3" fill="#c084fc"></circle>
+              <rect x="68" y="41" width="220" height="8" rx="4" fill="#cbd5e1" fill-opacity="0.75"></rect>
+              <rect x="364" y="34" width="74" height="22" rx="7" fill="#6366f1" fill-opacity="0.35"></rect>
+              <rect x="28" y="84" width="132" height="156" rx="12" fill="#0f172a" fill-opacity="0.88" stroke="#38bdf8" stroke-opacity="0.35"></rect>
+              <rect x="42" y="100" width="48" height="16" rx="5" fill="#38bdf8" fill-opacity="0.2"></rect>
+              <rect x="42" y="128" width="104" height="7" rx="3.5" fill="#e2e8f0" fill-opacity="0.75"></rect>
+              <circle cx="48" cy="156" r="5" stroke="#38bdf8" stroke-width="1.5" fill="none"></circle>
+              <rect x="60" y="153" width="76" height="6" rx="3" fill="#94a3b8" fill-opacity="0.65"></rect>
+              <circle cx="48" cy="178" r="5" fill="#38bdf8"></circle>
+              <rect x="60" y="175" width="70" height="6" rx="3" fill="#e2e8f0" fill-opacity="0.8"></rect>
+              <circle cx="48" cy="200" r="5" stroke="#38bdf8" stroke-width="1.5" fill="none"></circle>
+              <rect x="60" y="197" width="64" height="6" rx="3" fill="#94a3b8" fill-opacity="0.6"></rect>
+              <rect x="174" y="84" width="132" height="156" rx="12" fill="#0f172a" fill-opacity="0.88" stroke="#818cf8" stroke-opacity="0.35"></rect>
+              <rect x="188" y="100" width="58" height="16" rx="5" fill="#818cf8" fill-opacity="0.2"></rect>
+              <rect x="188" y="128" width="96" height="7" rx="3.5" fill="#e2e8f0" fill-opacity="0.75"></rect>
+              <rect x="188" y="148" width="104" height="76" rx="8" fill="#020617" stroke="#475569" stroke-opacity="0.4"></rect>
+              <rect x="198" y="162" width="64" height="5" rx="2.5" fill="#38bdf8" fill-opacity="0.8"></rect>
+              <rect x="206" y="175" width="76" height="5" rx="2.5" fill="#c084fc" fill-opacity="0.8"></rect>
+              <rect x="206" y="188" width="54" height="5" rx="2.5" fill="#34d399" fill-opacity="0.8"></rect>
+              <rect x="198" y="201" width="42" height="5" rx="2.5" fill="#94a3b8" fill-opacity="0.7"></rect>
+              <rect x="320" y="84" width="132" height="156" rx="12" fill="#0f172a" fill-opacity="0.88" stroke="#c084fc" stroke-opacity="0.35"></rect>
+              <rect x="334" y="100" width="72" height="16" rx="5" fill="#c084fc" fill-opacity="0.2"></rect>
+              <rect x="334" y="128" width="102" height="7" rx="3.5" fill="#e2e8f0" fill-opacity="0.75"></rect>
+              <rect x="334" y="148" width="104" height="76" rx="8" fill="#020617" stroke="#f43f5e" stroke-opacity="0.35"></rect>
+              <rect x="344" y="164" width="78" height="5" rx="2.5" fill="#fb7185" fill-opacity="0.85"></rect>
+              <rect x="344" y="179" width="62" height="5" rx="2.5" fill="#94a3b8" fill-opacity="0.7"></rect>
+              <rect x="344" y="194" width="82" height="5" rx="2.5" fill="#34d399" fill-opacity="0.85"></rect>
+            </svg>
+            <span class="status-badge">In Development</span>
+            <button type="button" class="gallery-btn" data-open-project="ai-qpg" aria-label="Inspect AI QUESTION PAPER GENERATOR details and gallery">
+              Gallery &amp; Details
+            </button>
+          </div>
+
+          <div class="project-body">
+            <p class="project-kicker">Automated Programming Assessment Builder</p>
+            <h3 class="project-title font-display">AI QUESTION PAPER GENERATOR</h3>
+            <p class="project-desc">
+              An AI-powered application designed to generate programming-related questions, including MCQs, coding questions and debugging questions.
+            </p>
+
+            <div class="project-features">
+              <p class="features-heading">Key Features</p>
+              <ul>
+                <li>Generates multiple-choice questions (MCQs) for programming topics</li>
+                <li>Creates hands-on coding problem statements</li>
+                <li>Produces debugging exercises to test code comprehension</li>
+              </ul>
+            </div>
+
+            <div class="tech-pills">
+              <span>Python</span>
+              <span>Flask</span>
+              <span>Generative AI</span>
+              <span>Large Language Models</span>
+              <span>Prompt Engineering</span>
+              <span>HTML</span>
+              <span>CSS</span>
+            </div>
+
+            <div class="project-actions">
+              <button type="button" class="btn-card-outline" data-pending-action="GitHub Repository" data-project-name="AI QUESTION PAPER GENERATOR">GitHub Repo</button>
+              <button type="button" class="btn-card-gradient" data-pending-action="Live Demo" data-project-name="AI QUESTION PAPER GENERATOR">Live Demo</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Education Section -->
+    <section id="education" class="container section-block reveal-element" aria-labelledby="education-heading">
+      <div class="section-intro">
+        <span class="section-eyebrow">EDUCATION</span>
+        <h2 id="education-heading" class="section-title font-display">Academic Timeline</h2>
+        <p class="section-lead">Building core information technology expertise and practical software engineering foundations.</p>
+      </div>
+
+      <div class="timeline-list">
+        <article class="timeline-item">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="glass-card glass-card-hover timeline-card">
+            <div class="timeline-head">
+              <div>
+                <span class="timeline-pill">Information Technology</span>
+                <h3 class="font-display">Sri Shakthi Institute of Engineering and Technology</h3>
+                <p class="timeline-sub">IT Student &middot; Core Programming &amp; Database Studies</p>
+              </div>
+              <span class="timeline-date">Present</span>
+            </div>
+            <ul class="timeline-bullets">
+              <li>Building a strong foundation in programming (Java, Python, C) and relational database systems (SQL).</li>
+              <li>Practicing structured problem solving, debugging, and clean code organization.</li>
+              <li>Developing responsive web pages and applying software fundamentals to practical projects.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="timeline-item">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="glass-card glass-card-hover timeline-card">
+            <div class="timeline-head">
+              <div>
+                <span class="timeline-pill">School Education</span>
+                <h3 class="font-display">Higher Secondary / School Education</h3>
+                <p class="timeline-sub">Foundational Mathematics &amp; Computing</p>
+              </div>
+              <span class="timeline-date">Completed</span>
+            </div>
+            <ul class="timeline-bullets">
+              <li>Completed foundational secondary education prior to pursuing Information Technology studies.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. Experience Section -->
+    <section id="experience" class="container section-block reveal-element" aria-labelledby="experience-heading">
+      <div class="section-intro">
+        <span class="section-eyebrow">INTERNSHIP &amp; EXPERIENCE</span>
+        <h2 id="experience-heading" class="section-title font-display">Practical Industry Experience</h2>
+        <p class="section-lead">Hands-on software development experience applying core programming and web fundamentals.</p>
+      </div>
+
+      <div class="timeline-list">
+        <article class="timeline-item">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="glass-card glass-card-hover timeline-card">
+            <div class="timeline-head">
+              <div>
+                <span class="timeline-pill pill-purple">Internship</span>
+                <span class="timeline-org">EdBytes</span>
+                <h3 class="font-display">Web &amp; Software Development Intern</h3>
+                <p class="timeline-sub">Practical Milestone Projects &amp; Responsive Design</p>
+              </div>
+              <span class="timeline-date">2026</span>
+            </div>
+
+            <div class="exp-columns">
+              <div>
+                <p class="exp-label">Key Responsibilities</p>
+                <ul class="timeline-bullets">
+                  <li>Built and verified responsive portfolio layouts across desktop, tablet, and mobile viewports.</li>
+                  <li>Applied semantic HTML, clean CSS styling, and interactive JavaScript practices.</li>
+                  <li>Strengthened core programming foundations in Java, Python, SQL, and C.</li>
+                </ul>
+              </div>
+              <div>
+                <p class="exp-label">Skills Learned</p>
+                <div class="tech-pills">
+                  <span>Java</span>
+                  <span>Python</span>
+                  <span>SQL</span>
+                  <span>C</span>
+                  <span>HTML &amp; CSS</span>
+                  <span>JavaScript</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. Certifications Section -->
+    <section id="certifications" class="container section-block reveal-element" aria-labelledby="certifications-heading">
+      <div class="section-intro">
+        <span class="section-eyebrow">CERTIFICATIONS &amp; ACHIEVEMENTS</span>
+        <h2 id="certifications-heading" class="section-title font-display">Credentials, Workshops &amp; Milestones</h2>
+        <p class="section-lead">Dedicated space for verified technical certifications, courses, internship certificates, workshops, hackathons, and achievements.</p>
+      </div>
+
+      <div class="cert-tabs" role="tablist" aria-label="Filter certifications and achievements by category">
+        <button type="button" class="tab-pill is-active" role="tab" aria-selected="true" data-cert-filter="all">All Categories (0)</button>
+        <button type="button" class="tab-pill" role="tab" aria-selected="false" data-cert-filter="tech">Technical Certifications (0)</button>
+        <button type="button" class="tab-pill" role="tab" aria-selected="false" data-cert-filter="courses">Online Courses (0)</button>
+        <button type="button" class="tab-pill" role="tab" aria-selected="false" data-cert-filter="intern">Internship Certificates (0)</button>
+        <button type="button" class="tab-pill" role="tab" aria-selected="false" data-cert-filter="workshops">Workshops (0)</button>
+        <button type="button" class="tab-pill" role="tab" aria-selected="false" data-cert-filter="events">Technical Events (0)</button>
+        <button type="button" class="tab-pill" role="tab" aria-selected="false" data-cert-filter="hackathons">Hackathons (0)</button>
+        <button type="button" class="tab-pill" role="tab" aria-selected="false" data-cert-filter="awards">Awards &amp; Achievements (0)</button>
+      </div>
+
+      <div class="cert-grid">
+        <div class="glass-card glass-card-hover cert-card" data-cert-cat="tech">
+          <div class="cert-top"><span class="cert-icon">&#127894;</span><span class="cert-count">0 added</span></div>
+          <h3 class="font-display">Technical Certifications</h3>
+          <p>Ready for verified entries and certificate links.</p>
+          <span class="cert-foot">Supports lightbox &amp; links</span>
+        </div>
+        <div class="glass-card glass-card-hover cert-card" data-cert-cat="courses">
+          <div class="cert-top"><span class="cert-icon">&#128214;</span><span class="cert-count">0 added</span></div>
+          <h3 class="font-display">Online Courses</h3>
+          <p>Ready for verified entries and course completions.</p>
+          <span class="cert-foot">Supports lightbox &amp; links</span>
+        </div>
+        <div class="glass-card glass-card-hover cert-card" data-cert-cat="intern">
+          <div class="cert-top"><span class="cert-icon">&#128196;</span><span class="cert-count">0 added</span></div>
+          <h3 class="font-display">Internship Certificates</h3>
+          <p>Ready for verified internship credentials.</p>
+          <span class="cert-foot">Supports lightbox &amp; links</span>
+        </div>
+        <div class="glass-card glass-card-hover cert-card" data-cert-cat="workshops">
+          <div class="cert-top"><span class="cert-icon">&#128187;</span><span class="cert-count">0 added</span></div>
+          <h3 class="font-display">Workshops</h3>
+          <p>Ready for hands-on technical workshop badges.</p>
+          <span class="cert-foot">Supports lightbox &amp; links</span>
+        </div>
+        <div class="glass-card glass-card-hover cert-card" data-cert-cat="events">
+          <div class="cert-top"><span class="cert-icon">&#10024;</span><span class="cert-count">0 added</span></div>
+          <h3 class="font-display">Technical Events</h3>
+          <p>Ready for symposium and tech event participation.</p>
+          <span class="cert-foot">Supports lightbox &amp; links</span>
+        </div>
+        <div class="glass-card glass-card-hover cert-card" data-cert-cat="hackathons">
+          <div class="cert-top"><span class="cert-icon">&#127942;</span><span class="cert-count">0 added</span></div>
+          <h3 class="font-display">Hackathons</h3>
+          <p>Ready for team builds and hackathon milestones.</p>
+          <span class="cert-foot">Supports lightbox &amp; links</span>
+        </div>
+        <div class="glass-card glass-card-hover cert-card" data-cert-cat="awards">
+          <div class="cert-top"><span class="cert-icon">&#127941;</span><span class="cert-count">0 added</span></div>
+          <h3 class="font-display">Awards &amp; Achievements</h3>
+          <p>Ready for academic and technical recognitions.</p>
+          <span class="cert-foot">Supports lightbox &amp; links</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Contact Section -->
+    <section id="contact" class="container section-block reveal-element" aria-labelledby="contact-heading">
+      <div class="section-intro">
+        <span class="section-eyebrow">CONTACT</span>
+        <h2 id="contact-heading" class="section-title font-display">Let&rsquo;s Connect &amp; Collaborate</h2>
+        <p class="section-lead">Open to internships, learning collaborations, and software development opportunities.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="glass-card contact-info-card">
+          <h3 class="font-display">Direct Contact Details</h3>
+          <p class="contact-sub">Reach out directly via email or send a message using the form.</p>
+
+          <div class="contact-row-box">
+            <div class="contact-row-left">
+              <span class="contact-icon-sq sq-sky" aria-hidden="true">&#9993;</span>
+              <div class="contact-row-text">
+                <span class="contact-kicker">EMAIL</span>
+                <a id="email-link" href="mailto:yashwanth121718@gmail.com" class="contact-value-link">
+                  yashwanth121718@gmail.com
+                </a>
+              </div>
+            </div>
+            <button type="button" id="copy-email-btn" class="copy-icon-btn" aria-label="Copy email address">Copy</button>
+          </div>
+
+          <div class="contact-row-box">
+            <div class="contact-row-left">
+              <span class="contact-icon-sq sq-indigo" aria-hidden="true">&#127891;</span>
+              <div class="contact-row-text">
+                <span class="contact-kicker">ROLE</span>
+                <span class="contact-value-text">IT Student</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-row-box">
+            <div class="contact-row-left">
+              <span class="contact-icon-sq sq-purple" aria-hidden="true">&#128205;</span>
+              <div class="contact-row-text">
+                <span class="contact-kicker">COLLEGE</span>
+                <span class="contact-value-text">Sri Shakthi Institute of Engineering and Technology</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-quick-links">
+            <a href="mailto:yashwanth121718@gmail.com" class="btn-chip">Email Me</a>
+            <a href="#projects" class="btn-chip">View Projects</a>
+          </div>
+        </div>
+
+        <form id="contact-form" class="glass-card contact-form-card" novalidate>
+          <h3 class="font-display">Send a Message</h3>
+          <p class="contact-sub">Send a quick message directly to Yashwanth.</p>
+
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="contact-name">Name <span class="req">*</span></label>
+              <input id="contact-name" name="name" type="text" placeholder="Your full name" required>
+            </div>
+            <div class="form-field">
+              <label for="contact-email">Email <span class="req">*</span></label>
+              <input id="contact-email" name="email" type="email" placeholder="you@example.com" required>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="contact-subject">Subject <span class="req">*</span></label>
+            <input id="contact-subject" name="subject" type="text" placeholder="Internship opportunity / Project collaboration" required>
+          </div>
+
+          <div class="form-field">
+            <label for="contact-message">Message <span class="req">*</span></label>
+            <textarea id="contact-message" name="message" rows="4" placeholder="Write your message here..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-gradient btn-submit">
+            <span>Send Message</span>
+          </button>
+          <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="brand-row">
+            <span class="brand-badge brand-badge-sm" aria-hidden="true">Y</span>
+            <span class="brand-title font-display">Yashwanth</span>
+          </div>
+          <p class="footer-role">IT Student | Sri Shakthi Institute of Engineering and Technology</p>
+          <p class="footer-quote">&ldquo;Turning Ideas into Innovative Digital Solutions.&rdquo;</p>
+        </div>
+
+        <div class="footer-links">
+          <a href="mailto:yashwanth121718@gmail.com" class="footer-email-pill">
+            yashwanth121718@gmail.com
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Yashwanth. All rights reserved.</p>
+        <p>Sri Shakthi Institute of Engineering and Technology</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Back to top button -->
+  <a href="#top" id="back-to-top" class="fab-top" aria-label="Back to top" title="Back to top">&uarr;</a>
+
+  <!-- Accessible Modal Dialog for Project Gallery & Profile Preview -->
+  <dialog id="info-modal" class="glass-modal" aria-labelledby="modal-title">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <span id="modal-badge" class="status-badge-inline">In Development</span>
+        <button type="button" id="modal-close" class="modal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <h3 id="modal-title" class="font-display"></h3>
+      <p id="modal-subtitle" class="modal-sub"></p>
+      <div id="modal-body" class="modal-body"></div>
+      <div class="modal-foot">
+        <button type="button" id="modal-ok-btn" class="btn-gradient">Got it</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
